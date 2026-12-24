@@ -14,6 +14,34 @@ contradict last week's.
 This protocol was written while working, not in the abstract. It came out of a real year-long
 project, and every rule here exists because something broke first.
 
+## Quick start
+
+```bash
+git clone https://github.com/Saura13/protocolo-agente.git
+```
+
+1. Copy `AGENTS.md`, `CLAUDE.md` and `plantillas/` into your project.
+2. Fill in the `<placeholders>` in `AGENTS.md`.
+3. Copy `herramientas/` and create `protocolo.config.json` from
+   `herramientas/protocolo.config.ejemplo.json`.
+4. Copy `plantillas/gitattributes` as `.gitattributes`.
+5. Generate the maps:
+
+```bash
+python herramientas/generar_mapa_codigo.py
+python herramientas/generar_mapa_herramientas.py
+```
+
+Then start a session with `retomamos <project>`, and before closing,
+run:
+
+```bash
+python herramientas/comprobar_cierre.py
+python herramientas/medir_cuota_sesion.py
+```
+
+Python 3, standard library only. No dependencies, no install step.
+
 ---
 
 ## The problem, in one sentence
